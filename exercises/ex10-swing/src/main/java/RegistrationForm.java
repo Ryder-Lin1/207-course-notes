@@ -1,10 +1,6 @@
 import java.awt.FlowLayout;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
+import javax.swing.*;
+import java.awt.GridLayout;
 
 /**
  * Exercise (Chapter 4: GUIs with Swing) — matching a layout.
@@ -32,13 +28,25 @@ public class RegistrationForm {
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
+    // Each row is its own FlowLayout panel: a label beside its text field.
+    JPanel firstRow = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+    firstRow.add(new JLabel("First name:"));
+    firstRow.add(new JTextField(12));
+
+    JPanel lastRow = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+    lastRow.add(new JLabel("Last name:"));
+    lastRow.add(new JTextField(12));
+
+    // Buttons centred in a row beneath the fields.
+    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER));
+    buttons.add(new JButton("Submit"));
+    buttons.add(new JButton("Cancel"));
+
+    // The root panel stacks the three rows vertically.
+    JPanel panel = new JPanel(new GridLayout(0, 1));
+    panel.add(firstRow);
+    panel.add(lastRow);
+    panel.add(buttons);
     return panel;
   }
 

@@ -1,7 +1,7 @@
 /**
  * Exercise (Chapter 9: Design Principles) — the Dependency Inversion Principle.
  *
- * <p>{@code Manager} is the <em>high-level</em> class: managing work is the core
+ * <p>{@code  Manager} is the <em>high-level</em> class: managing work is the core
  * logic we care about. {@link Worker} and {@link SuperWorker} are <em>low-level</em>
  * details. As written, {@code Manager} depends directly on the concrete
  * {@code Worker} class, so it only ever manages a plain {@code Worker} — even when
